@@ -1,0 +1,16 @@
+node_modules
+dist
+export
+
+.DS_Store
+*.local
+*.log
+
+# deck/slides.md の自動バックアップ
+*.bak.md
+
+# Slidev が自動生成するもの
+components.d.ts
+.slidev
+.remote-assets
+.audit
