@@ -62,8 +62,18 @@ AI 向けの変換手順・制約は [`CLAUDE.md`](CLAUDE.md) に書いてあり
 手作業でカタログの構成から始めることもできます。
 
 ```bash
-pnpm run new tech-talk          # catalog/tech-talk.md を deck/slides.md にコピー
+pnpm run new tech-talk          # 章扉で切って deck/ に展開
 pnpm run new tech-talk --force  # 既存をバックアップして上書き
+pnpm run new tech-talk --flat   # 分割せず 1 ファイルで展開
+```
+
+展開すると、こうなります。
+
+```
+deck/slides.md            表紙・目次と各章への src:（4 枚）
+deck/pages/01-背景と課題.md   背景と課題（2 枚）
+deck/pages/02-仕組み.md      仕組み（4 枚）
+deck/pages/03-実践.md       実践（5 枚）
 ```
 
 できたら確認します。
@@ -105,8 +115,10 @@ pnpm dev
 │   └── public/images/
 │
 ├── deck/                  ③ 本番デッキ（成果物）
-│   ├── slides.md          ここが本体
-│   ├── pages/             分割したスライド
+│   ├── slides.md          目次ファイル（headmatter・表紙・各章への src:）
+│   ├── pages/             章ごとの本文。ここを書く
+│   │   ├── 01-basics.md
+│   │   └── 02-layout.md
 │   ├── snippets/          スライドに取り込むコード片
 │   └── public/images/     自分の画像はここに置く
 │

@@ -6,8 +6,9 @@ export
 *.local
 *.log
 
-# deck/slides.md の自動バックアップ
+# deck/ の自動バックアップ
 *.bak.md
+pages.*.bak/
 
 # Slidev が自動生成するもの
 components.d.ts
